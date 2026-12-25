@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Venus Vibra — Sound Healing &amp; Restorative Baths</title>
+  <meta name="description" content="Venus Vibra (pronounced 'Vee-Bruh') — Restorative sound healing, crystal singing bowls, and gong baths. Launching soon." />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#11100F',
+            champagne: '#D8C3A5',
+            gold: '#C4A77D',
+            sand: '#E8E0D5',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Subtle breathing radial glow mimicking sound waves */
+    @keyframes pulse-wave {
+      0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.22;
+      }
+      50% {
+        transform: translate(-50%, -50%) scale(1.18);
+        opacity: 0.36;
+      }
+    }
+
+    @keyframes ring-expand {
+      0% {
+        transform: translate(-50%, -50%) scale(0.75);
+        opacity: 0.28;
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(1.45);
+        opacity: 0;
+      }
+    }
+
+    .ambient-glow {
+      animation: pulse-wave 10s ease-in-out infinite;
+    }
+
+    .sound-ring {
+      animation: ring-expand 9s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+    }
+
+    .sound-ring-delayed {
+      animation: ring-expand 9s cubic-bezier(0.25, 0.46, 0.45, 0.94) 4.5s infinite;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-sand font-sans antialiased min-h-screen flex flex-col justify-between overflow-x-hidden relative selection:bg-gold/30 selection:text-white">
+
+  <!-- Ambient Background Layers -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true">
+    <div class="ambient-glow absolute top-1/2 left-1/2 w-[520px] h-[520px] sm:w-[760px] sm:h-[760px] rounded-full bg-[radial-gradient(circle,rgba(196,167,125,0.28)_0%,rgba(196,167,125,0.06)_45%,rgba(17,16,15,0)_70%)]"></div>
+    <div class="sound-ring absolute top-1/2 left-1/2 w-[360px] h-[360px] sm:w-[540px] sm:h-[540px] rounded-full border border-champagne/20"></div>
+    <div class="sound-ring-delayed absolute top-1/2 left-1/2 w-[360px] h-[360px] sm:w-[540px] sm:h-[540px] rounded-full border border-champagne/15"></div>
+  </div>
+
+  <!-- Minimal Header -->
+  <header class="relative z-10 w-full max-w-5xl mx-auto px-6 py-8 flex items-center justify-between">
+    <span class="font-serif tracking-[0.25em] uppercase text-xs text-champagne/90">
+      Venus Vibra
+    </span>
+    <span class="text-[11px] tracking-[0.2em] uppercase text-sand/50">
+      Coming Soon
+    </span>
+  </header>
+
+  <!-- Main Hero Content -->
+  <main class="relative z-10 w-full max-w-2xl mx-auto px-6 py-12 text-center flex flex-col items-center">
+    <!-- Subtle Resonance Emblem -->
+    <div class="mb-8 flex items-center justify-center gap-1.5 opacity-80" aria-hidden="true">
+      <span class="w-1 h-2 bg-champagne/50 rounded-full"></span>
+      <span class="w-1 h-4 bg-champagne/80 rounded-full"></span>
+      <span class="w-1 h-6 bg-champagne rounded-full"></span>
+      <span class="w-1 h-4 bg-champagne/80 rounded-full"></span>
+      <span class="w-1 h-2 bg-champagne/50 rounded-full"></span>
+    </div>
+
+    <h1 class="font-serif text-5xl sm:text-7xl font-light tracking-wide text-sand mb-3">
+      Venus Vibra
+    </h1>
+
+    <p class="font-serif italic text-lg sm:text-xl text-champagne/85 tracking-wide mb-6">
+      / &#712;vi&#720;.br&#601; / &nbsp;&middot;&nbsp; pronounced &ldquo;Vee-Bruh&rdquo;
+    </p>
+
+    <div class="w-12 h-px bg-champagne/40 mb-8"></div>
+
+    <p class="text-sm sm:text-base text-sand/75 leading-relaxed max-w-lg font-light mb-10">
+      Immersive sound healing and restorative baths crafted with crystal singing bowls, gong resonance, and deep low-frequency warmth. Our full schedule and booking experience are launching soon.
+    </p>
+
+    <!-- Waitlist Form (Replace YOUR_FORMSPREE_ID below) -->
+    <form
+      id="waitlist-form"
+      action="https://formspree.io/f/YOUR_FORMSPREE_ID"
+      method="POST"
+      class="w-full max-w-md flex flex-col sm:flex-row gap-3 mb-4"
+    >
+      <label for="email" class="sr-only">Email address</label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        required
+        placeholder="Enter your email for early access"
+        class="flex-1 bg-white/5 border border-sand/20 focus:border-champagne/70 focus:outline-none focus:ring-1 focus:ring-champagne/50 rounded-full px-5 py-3 text-sm text-sand placeholder:text-sand/40 transition"
+      />
+      <button
+        type="submit"
+        class="bg-champagne hover:bg-gold text-obsidian font-medium text-xs tracking-[0.18em] uppercase px-7 py-3.5 rounded-full transition duration-200 cursor-pointer shrink-0"
+      >
+        Notify Me
+      </button>
+    </form>
+
+    <p id="form-status" class="text-xs text-sand/45 h-5">
+      Be the first to know about upcoming Southern California sessions &amp; private bookings.
+    </p>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="relative z-10 w-full max-w-5xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] tracking-[0.15em] uppercase text-sand/45">
+    <p>&copy; <span id="year">2026</span> Venus Vibra. All rights reserved.</p>
+    <div class="flex items-center gap-6">
+      <!-- Update href with Jessica's Instagram or email when ready -->
+      <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" class="hover:text-champagne transition">
+        Instagram
+      </a>
+      <a href="mailto:hello@venusvibra.com" class="hover:text-champagne transition">
+        Contact
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    // Set current year automatically
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Optional: Handle Formspree submission smoothly without leaving the page
+    const form = document.getElementById('waitlist-form');
+    const status = document.getElementById('form-status');
+
+    form.addEventListener('submit', async (e) => {
+      if (form.action.includes('YOUR_FORMSPREE_ID')) {
+        e.preventDefault();
+        status.textContent = 'Connect your Formspree ID in index.html to activate signups.';
+        status.classList.remove('text-sand/45');
+        status.classList.add('text-champagne');
+        return;
+      }
+
+      e.preventDefault();
+      const data = new FormData(form);
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: data,
+          headers: { 'Accept': 'application/json' }
+        });
+        if (res.ok) {
+          form.reset();
+          status.textContent = 'Thank you — you’re on the list for launch updates.';
+          status.classList.remove('text-sand/45');
+          status.classList.add('text-champagne');
+        } else {
+          status.textContent = 'Something went wrong. Please try again.';
+        }
+      } catch {
+        status.textContent = 'Network error. Please try again in a moment.';
+      }
+    });
+  </script>
+</body>
+</html>
